@@ -5,8 +5,9 @@ import struct
 import sys
 
 root = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
+bind = sys.argv[2] if len(sys.argv) > 2 else '192.168.2.1'
 sink = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-sink.bind(('192.168.2.1', 69))
+sink.bind((bind, 69))
 
 while True:
     request, client = sink.recvfrom(1024)
