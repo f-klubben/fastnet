@@ -109,6 +109,14 @@ IVR voice prompt: `24726`
 ATA190 kører CUCM, hvor SIP-felterne er readonly i admin panelet. Konfigurationen leveres derfor som en CUCM-profil over TFTP fra Raspberry Pi til ATA-modemmet.
 
 - Profil: `ata190/ATA34DBFD18F2EC.cnf.xml` (port 1, extension 190, proxy 192.168.2.1)
-- Efter factory reset, kør på Pi'en: `sudo ./provision-ata190.sh [ata-ip]`
+- Dialplan: `ata190/fastnet-dialplan.xml` (peges på via `<dialTemplate>`); alle numre sendes 3 s efter sidste ciffer, eller straks med `#`
+- TFTP-server: `ata190/tftpd.py` kører permanent som `fastnet-tftp.service` og udleverer `ata190/` ved hver opstart af modemmet. Installeres én gang:
 
-Scriptet starter en TFTP-server på 192.168.2.1, sætter TFTP-serveren i modemmet, genstarter det og venter på registrering. Modemmet registrerer sig uden password, da firmwaren ikke tager imod et SIP-password fra en unsigned TFTP-profil; derfor har endpointet `[190]` i `pjsip.conf` ingen `auth` og identificeres på extension plus fast IP.
+```
+sudo install -m 644 ata190/fastnet-tftp.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now fastnet-tftp
+```
+
+- Efter factory reset eller ændret profil, kør på Pi'en: `sudo ./provision-ata190.sh [ata-ip]`
+
+Modemmet henter sin profil over TFTP ved hver opstart, så serveren skal køre hele tiden - ellers kommer det op uden linje og uden klartone efter en afbrydelse. `provision-ata190.sh` tvinger et genstart ved at ændre TFTP-indstillingen i modemmet (et rent `/admin/reboot` gør intet), venter på at profil og dialplan bliver hentet i `/var/log/fastnet-tftp.log` og at 190 dukker op i `pjsip show contacts`. Modemmet registrerer sig uden password, da firmwaren ikke tager imod et SIP-password fra en unsigned TFTP-profil; derfor har endpointet `[190]` i `pjsip.conf` ingen `auth` og identificeres på extension plus fast IP.
