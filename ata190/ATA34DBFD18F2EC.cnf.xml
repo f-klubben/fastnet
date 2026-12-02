@@ -132,7 +132,7 @@
         <T302Timer>15000</T302Timer>
         <silentPeriodBetweenCallWaitingBursts>10</silentPeriodBetweenCallWaitingBursts>
         <disableLocalSpeedDialConfig>true</disableLocalSpeedDialConfig>
-        <poundEndOfDial>false</poundEndOfDial>
+        <poundEndOfDial>true</poundEndOfDial>
         <startMediaPort>16384</startMediaPort>
         <stopMediaPort>32766</stopMediaPort>
         <startVideoPort>0</startVideoPort>
@@ -187,7 +187,7 @@
         <dscpForFlashOverrideVideo>132</dscpForFlashOverrideVideo>
         <dscpForExecutiveOverrideVideo>132</dscpForExecutiveOverrideVideo>
         <ringSettingBusyStationPolicy>0</ringSettingBusyStationPolicy>
-        <dialTemplate></dialTemplate>
+        <dialTemplate>fastnet-dialplan.xml</dialTemplate>
         <alwaysUsePrimeLine>true</alwaysUsePrimeLine>
         <alwaysUsePrimeLineVoiceMail>false</alwaysUsePrimeLineVoiceMail>
     </sipProfile>

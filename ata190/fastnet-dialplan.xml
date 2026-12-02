@@ -1,0 +1,7 @@
+<DIALTEMPLATE>
+    <TEMPLATE MATCH="100" Timeout="0"/>
+    <TEMPLATE MATCH="700" Timeout="0"/>
+    <TEMPLATE MATCH="900" Timeout="0"/>
+    <TEMPLATE MATCH="6767" Timeout="0"/>
+    <TEMPLATE MATCH="*" Timeout="3"/>
+</DIALTEMPLATE>
