@@ -21,8 +21,8 @@ Jægerstuens fastnettelefon <-> vilkårlig mobiltelefon:
         v
 [RasPBX / Asterisk]
         |   - lokal telefon = extension i Asterisk
-        |   - IVR-menu med indstilling "Ring til Jægerstuen" -> lokal extension
-        |   - indkommende opkald -> viderestilles direkte til lokal extension
+        |   - IVR-menu: 1 = Jægerstuen, 2 = Stregsystemet, 3 = Forstyrrelsen
+        |   - indkommende opkald -> IVR-menu
         |   - privat fastnet-udbyder (fx viptel.dk) = primær SIP-trunk
         v
 [viptel.dk el. lign.]
@@ -69,8 +69,11 @@ Konfiguration af extensions, IVR, indgående routing og SIP-trunk
 
 ### Extension
 
-- Den lokale fastnettelefon konfigureres som en extension i Asterisk
-- Extensionnummer: ___ / SIP-credentials for extensionen: ___
+Telefonen er extension 190 (`PJSIP/190`).
+
+- `*1`: hovedmenuen
+- `*9`: ring til TÅGEKAMMERET
+- 8 cifre eller +45 og 8 cifre: udgående opkald gennem fastnetudbyderen
 
 ### IVR-menu
 
@@ -94,7 +97,7 @@ Købet går gennem `POST /api/sale`, så stregforbud, udsolgte varer og manglend
 
 ### Indgående opkald
 
-- Indkommende opkald viderestilles direkte til den lokale extension med telefonen på
+- Indgående opkald fra udbyderen går til IVR-menuen (`[from-trunk]`); tavshed i menuen afslutter opkaldet
 
 ### SIP-trunk / fastnet-udbyder
 
@@ -137,7 +140,7 @@ IVR voice prompt: `24726`
 ATA190 kører CUCM, hvor SIP-felterne er readonly i admin panelet. Konfigurationen leveres derfor som en CUCM-profil over TFTP fra Raspberry Pi til ATA-modemmet.
 
 - Profil: `ata190/ATA34DBFD18F2EC.cnf.xml` (port 1, extension 190, proxy 192.168.2.1)
-- Dialplan: `ata190/fastnet-dialplan.xml` (peges på via `<dialTemplate>`); alle numre sendes 3 s efter sidste ciffer, eller straks med `#`
+- Dialplan: `ata190/fastnet-dialplan.xml` (peges på via `<dialTemplate>`); faste numre og `*1`/`*9` sendes straks, andre 3 s efter sidste ciffer
 - TFTP-server: `ata190/tftpd.py` kører permanent som `fastnet-tftp.service` og udleverer `ata190/` ved hver opstart af modemmet. Installeres én gang:
 
 ```
