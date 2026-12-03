@@ -74,8 +74,23 @@ Konfiguration af extensions, IVR, indgående routing og SIP-trunk
 
 ### IVR-menu
 
-- IVR-menu med indstillingen "Ring til Jægerstuen"
-- Valget forbindes til den lokale extension, telefonen sidder på
+Menuprompten `velkommen` giver tre valg:
+
+- 1: viderestiller til Jægerstuen (PJSIP/190); der lægges på, hvis ingen tager den inden 30 sekunder
+- 2: Stregsystemet
+- 3: Forstyrrelsen - `redirect-forstyrrelse`, derefter udgående opkald til Kresten og Amalie, og til sidst `forstyrrelse-ikke-kontaktbar`
+
+Numrene til Forstyrrelsen og den udgående trunk står som pladsholdere i `extensions.conf`, da `pjsip.conf` endnu ikke har nogen registrering.
+
+### Stregsystem over telefonen
+
+Menuvalg 2 spørger efter medlemsnummer (4 cifre) og slår medlemmet op i Stregsystemets API. Derefter indtastes produkt-ID og antal, og købet bogføres først efter et tryk på 1. Alle indtastninger afsluttes med firkant (#).
+
+Købet går gennem `POST /api/sale`, så stregforbud, udsolgte varer og manglende medlemsgodkendelse afvises af Stregsystemet selv; telefonen siger "dit køb blev ikke bekræftet".
+
+- AGI: `asterisk/agi-bin/stregsystem.py` (`check`, `sale`)
+- API: `https://stregsystem.fklub.dk` og rum 10 (Jægerstuen), kan overskrives med `STREGSYSTEM_API` og `STREGSYSTEM_ROOM_ID` i Asterisks miljø
+- Prompts i `/var/lib/asterisk/sounds/custom/`: `velkommen`, `stregsystem-velkommen`, `stregsystem-bruger`, `stregsystem-bruger-menu`, `stregsystem-product`, `stregsystem-amount`, `stregsystem-confirm`, `stregsystemet-purchase-ok`, `stregsystemet-purchase-failed`, `redirect-forstyrrelse`, `forstyrrelse-ikke-kontaktbar` og den eksisterende `stregsystemet-member-no-exist`
 
 ### Indgående opkald
 
