@@ -34,4 +34,10 @@ link_dir() {
 link_dir asterisk/etc      /etc/asterisk                        644
 link_dir asterisk/agi-bin  /usr/share/asterisk/agi-bin          755
 
+# Trunk-kontoen skal ikke kunne læses af alle
+if [ -f "$REPO/asterisk/etc/viptel.conf" ]; then
+	chmod 640 "$REPO/asterisk/etc/viptel.conf"
+	chgrp asterisk "$REPO/asterisk/etc/viptel.conf"
+fi
+
 echo "Færdig. Se ./reload-dialplan.sh for genindlæsning."

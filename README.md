@@ -101,7 +101,20 @@ Købet går gennem `POST /api/sale`, så stregforbud, udsolgte varer og manglend
 - Privat fastnetudbyder (fx viptel.dk) konfigureres som primær SIP-trunk
 - Asterisk sender opkald til udbyderen, som viderestiller til Danmarks mobilnet. Opkald fra mobilnettet modtages af udbyderen og sendes til Asterisk.
 
-Kontoen hos udbyderen (registrering, brugernavn og adgangskode) står i `/etc/asterisk/viptel.conf` på Pi'en, som ikke er i repoet. Filen inkluderes fra `pjsip.conf`.
+Kontoen hos udbyderen (registrering, brugernavn og adgangskode) står i `asterisk/etc/viptel.conf`, som er ignoreret af git; `sync.sh` linker den til `/etc/asterisk`. `pjsip.conf` har endpoint, aor og identify:
+
+```
+[viptel-trunk]
+type=registration
+outbound_auth=viptel-trunk-auth
+server_uri=sip:registrar.viptel.dk
+client_uri=sip:<nummer>@registrar.viptel.dk
+
+[viptel-trunk-auth]
+type=auth
+username=<nummer>
+password=<adgangskode>
+```
 
 ---
 
