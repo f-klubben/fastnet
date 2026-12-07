@@ -77,13 +77,27 @@ Telefonen er extension 190 (`PJSIP/190`).
 
 ### IVR-menu
 
-Menuprompten `velkommen` giver tre valg:
+Menuprompten `main-menu` giver tre valg:
 
 - 1: viderestiller til Jægerstuen (PJSIP/190); der lægges på, hvis ingen tager den inden 30 sekunder
 - 2: Stregsystemet
 - 3: Forstyrrelsen - `redirect-forstyrrelse`, derefter udgående opkald til Kresten og Amalie, og til sidst `forstyrrelse-ikke-kontaktbar`
 
 Numrene til Forstyrrelsen og den udgående trunk står som pladsholdere i `extensions.conf`, da `pjsip.conf` endnu ikke har nogen registrering.
+
+### Prompts
+
+Optagelser med flere varianter ligger som én mappe per prompt, `custom/<prompt>/<variant>.wav`, og dialplanen vælger en tilfældig variant hver gang:
+
+```
+custom/main-menu/                  intro, 1-1..1-3, 2-1..2-10, 3-1..3-10, repeat-1..repeat-7
+custom/redirect-forstyrrelse/      1..3
+custom/stregsystem-velkommen/      1..7
+custom/stregsystem-bruger/         1..6
+custom/forstyrrelse-ikke-kontaktbar/  1
+```
+
+Hovedmenuen sættes sammen af en tilfældig intro og en tilfældig linje per valgmulighed, så `extensions.conf` spiller `${DIR}/intro&${DIR}/1-${RAND(1,3)}&...` i ét `Background()`. En ny optagelse kræver kun en fil mere i mappen og en hævet `RAND`-grænse; `sync.sh` linker hele mappen ind i `/var/lib/asterisk/sounds/custom/`. `asterisk/sounds/index.csv` siger, hvad hver fil indeholder. Kildeoptagelserne (44,1 kHz) og de splittede takes ligger i `audio/`, som er ignoreret af git.
 
 ### Stregsystem over telefonen
 
@@ -93,7 +107,7 @@ Købet går gennem `POST /api/sale`, så stregforbud, udsolgte varer og manglend
 
 - AGI: `asterisk/agi-bin/stregsystem.py` (`check`, `sale`)
 - API: `https://stregsystem.fklub.dk` og rum 10 (Jægerstuen), kan overskrives med `STREGSYSTEM_API` og `STREGSYSTEM_ROOM_ID` i Asterisks miljø
-- Prompts i `/var/lib/asterisk/sounds/custom/`: `velkommen`, `stregsystem-velkommen`, `stregsystem-bruger`, `stregsystem-bruger-menu`, `stregsystem-product`, `stregsystem-amount`, `stregsystem-confirm`, `stregsystemet-purchase-ok`, `stregsystemet-purchase-failed`, `redirect-forstyrrelse`, `forstyrrelse-ikke-kontaktbar` og den eksisterende `stregsystemet-member-no-exist`
+- Prompts i `/var/lib/asterisk/sounds/custom/`: `stregsystem-bruger-menu`, `stregsystem-product`, `stregsystem-amount`, `stregsystem-confirm`, `stregsystemet-purchase-ok`, `stregsystemet-purchase-failed` og den eksisterende `stregsystemet-member-no-exist`; dem med flere optagelser er mapper, se ovenfor
 
 ### Indgående opkald
 

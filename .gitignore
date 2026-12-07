@@ -1,1 +1,3 @@
 asterisk/etc/viptel.conf
+asterisk/etc/nat.conf
+audio/

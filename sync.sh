@@ -30,9 +30,34 @@ link_dir() {
 	done
 }
 
+# Prompt-mapper linkes som hele mapper: /var/lib/asterisk/sounds/custom/<prompt>/ -> repo
+link_tree() {
+	src=$REPO/$1 dst=$2
+	[ -d "$dst" ] || install -d -o asterisk -g asterisk -m 755 "$dst"
+	for d in "$src"/*/; do
+		d=${d%/}
+		[ -d "$d" ] || continue
+		chmod 755 "$d"
+		find "$d" -type f -exec chmod 644 {} +
+		t=$dst/$(basename "$d")
+		if [ -e "$t" ] && [ ! -L "$t" ]; then
+			b=$t.pre-fastnet
+			if [ -e "$b" ]; then
+				echo "springer over (findes): $t"
+				continue
+			fi
+			mv "$t" "$b"
+			echo "gemt: $b"
+		fi
+		ln -sfn "$d" "$t"
+		echo "$t -> $d"
+	done
+}
+
 # repo-mappe               mål-mappe                            fil-tilstand
 link_dir asterisk/etc      /etc/asterisk                        644
 link_dir asterisk/agi-bin  /usr/share/asterisk/agi-bin          755
+link_tree asterisk/sounds/custom /var/lib/asterisk/sounds/custom
 
 # Trunk-kontoen skal ikke kunne læses af alle
 if [ -f "$REPO/asterisk/etc/viptel.conf" ]; then
