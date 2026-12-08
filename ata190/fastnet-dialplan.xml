@@ -5,5 +5,7 @@
     <TEMPLATE MATCH="6767" Timeout="0"/>
     <TEMPLATE MATCH="*1" Timeout="0"/>
     <TEMPLATE MATCH="*9" Timeout="0"/>
-    <TEMPLATE MATCH="xx." Timeout="3"/>
+    <TEMPLATE MATCH="*#" Timeout="0"/>
+    <TEMPLATE MATCH="xxxxxxxx" Timeout="0"/>
+    <TEMPLATE MATCH="xx." Timeout="10"/>
 </DIALTEMPLATE>
