@@ -128,7 +128,7 @@
         <phoneLabel></phoneLabel>
         <stutterMsgWaiting>2</stutterMsgWaiting>
         <callStats>true</callStats>
-        <offhookToFirstDigitTimer>15000</offhookToFirstDigitTimer>
+        <offhookToFirstDigitTimer>0</offhookToFirstDigitTimer>
         <T302Timer>15000</T302Timer>
         <silentPeriodBetweenCallWaitingBursts>10</silentPeriodBetweenCallWaitingBursts>
         <disableLocalSpeedDialConfig>true</disableLocalSpeedDialConfig>
