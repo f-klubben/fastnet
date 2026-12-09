@@ -71,9 +71,12 @@ Konfiguration af extensions, IVR, indgående routing og SIP-trunk
 
 Telefonen er extension 190 (`PJSIP/190`).
 
-- `*1`: hovedmenuen
-- `*9`: ring til TÅGEKAMMERET
+- `01`: hovedmenuen
+- `07`: ring til TÅGEKAMMERET
+- `08`: Forstyrrelsen
 - 8 cifre eller +45 og 8 cifre: udgående opkald gennem fastnetudbyderen
+
+Koderne ligger i `0x`-serien, som nummerplanen bruger til korte numre, så de kan ikke forveksles med et almindeligt 8-cifret nummer.
 
 ### IVR-menu
 
@@ -83,7 +86,15 @@ Menuprompten `main-menu` giver tre valg:
 - 2: Stregsystemet
 - 3: Forstyrrelsen - `redirect-forstyrrelse`, derefter udgående opkald til Kresten og Amalie, og til sidst `forstyrrelse-ikke-kontaktbar`
 
-Numrene til Forstyrrelsen og den udgående trunk står som pladsholdere i `extensions.conf`, da `pjsip.conf` endnu ikke har nogen registrering.
+Numrene til Forstyrrelsen står i `asterisk/etc/local-numbers.conf` (`[globals]`: `KRESTEN_MOBIL`, `AMALIE_MOBIL`). Filen er ignoreret af git og findes kun på Pi'en.
+
+### Optagelser
+
+Alle opkald optages med `MixMonitor` fra `[record]`, som hvert indgangspunkt i `from-sip` og `from-trunk` kalder. Filerne ligger i `/var/spool/asterisk/monitor` (8 kHz mono wav, ca. 1 MB pr. minut) og ryddes efter 30 dage:
+
+```
+sudo install -m 644 asterisk/tmpfiles-fastnet-recordings.conf /etc/tmpfiles.d/fastnet-recordings.conf
+```
 
 ### Prompts
 
@@ -154,7 +165,7 @@ IVR voice prompt: `24726`
 ATA190 kører CUCM, hvor SIP-felterne er readonly i admin panelet. Konfigurationen leveres derfor som en CUCM-profil over TFTP fra Raspberry Pi til ATA-modemmet.
 
 - Profil: `ata190/ATA34DBFD18F2EC.cnf.xml` (port 1, extension 190, proxy 192.168.2.1)
-- Dialplan: `ata190/fastnet-dialplan.xml` (peges på via `<dialTemplate>`); faste numre og `*1`/`*9` sendes straks, andre 3 s efter sidste ciffer
+- Dialplan: `ata190/fastnet-dialplan.xml` (peges på via `<dialTemplate>`); nummeret sendes 5 s efter sidste ciffer, eller straks når man afslutter med `#`
 - TFTP-server: `ata190/tftpd.py` kører permanent som `fastnet-tftp.service` og udleverer `ata190/` ved hver opstart af modemmet. Installeres én gang:
 
 ```
