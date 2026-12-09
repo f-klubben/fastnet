@@ -129,7 +129,7 @@
         <stutterMsgWaiting>2</stutterMsgWaiting>
         <callStats>true</callStats>
         <offhookToFirstDigitTimer>0</offhookToFirstDigitTimer>
-        <T302Timer>15000</T302Timer>
+        <T302Timer>5000</T302Timer>
         <silentPeriodBetweenCallWaitingBursts>10</silentPeriodBetweenCallWaitingBursts>
         <disableLocalSpeedDialConfig>true</disableLocalSpeedDialConfig>
         <poundEndOfDial>true</poundEndOfDial>
