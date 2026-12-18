@@ -171,6 +171,8 @@ ATA190 kører CUCM, hvor SIP-felterne er readonly i admin panelet. Konfiguration
 ```
 sudo install -m 644 ata190/fastnet-tftp.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable --now fastnet-tftp
+sudo install -m 644 ata190/ata-dnsmasq.conf /etc/dnsmasq.d/ata.conf
+sudo systemctl restart dnsmasq
 ```
 
 - Efter factory reset eller ændret profil, kør på Pi'en: `sudo ./provision-ata190.sh [ata-ip]`

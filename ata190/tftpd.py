@@ -7,6 +7,8 @@ import sys
 root = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
 bind = sys.argv[2] if len(sys.argv) > 2 else '192.168.2.1'
 sink = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+# bind even before eth1 has its address, so the server survives boot races and a powered-off ATA
+sink.setsockopt(socket.SOL_IP, getattr(socket, 'IP_FREEBIND', 15), 1)
 sink.bind((bind, 69))
 
 while True:
