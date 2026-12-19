@@ -1,0 +1,7 @@
+[Unit]
+Description=Genstart Asterisk hvis viptel-trunk ikke er registreret
+After=network-online.target asterisk.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/fastnet-trunk-watchdog.sh

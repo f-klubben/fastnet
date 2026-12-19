@@ -65,4 +65,14 @@ if [ -f "$REPO/asterisk/etc/viptel.conf" ]; then
 	chgrp asterisk "$REPO/asterisk/etc/viptel.conf"
 fi
 
+install -m 755 "$REPO/asterisk/systemd/fastnet-trunk-watchdog.sh" /usr/local/sbin/fastnet-trunk-watchdog.sh
+install -m 644 "$REPO/asterisk/systemd/fastnet-trunk-watchdog.service" \
+	"$REPO/asterisk/systemd/fastnet-trunk-watchdog.timer" /etc/systemd/system/
+install -d /etc/systemd/system/asterisk.service.d
+install -m 644 "$REPO/asterisk/systemd/asterisk-dns-wait.conf" /etc/systemd/system/asterisk.service.d/dns-wait.conf
+if command -v systemctl >/dev/null 2>&1; then
+	systemctl daemon-reload
+	systemctl enable --now fastnet-trunk-watchdog.timer
+fi
+
 echo "Færdig. Se ./reload-dialplan.sh for genindlæsning."
